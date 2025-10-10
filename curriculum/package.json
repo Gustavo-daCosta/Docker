@@ -1,0 +1,35 @@
+{
+  "name": "curriculum",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build --turbopack",
+    "start": "next start",
+    "lint": "eslint",
+    "docker:build": "docker build -t curriculum-portfolio .",
+    "docker:build-dev": "docker build -f Dockerfile.dev -t curriculum-dev .",
+    "docker:run": "docker run -p 3000:3000 curriculum-portfolio",
+    "docker:run-dev": "docker run -p 3000:3000 -v $(pwd):/app curriculum-dev",
+    "docker:up": "docker-compose --profile prod up -d",
+    "docker:up-dev": "docker-compose --profile dev up",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f"
+  },
+  "dependencies": {
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "next": "15.5.4"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@tailwindcss/postcss": "^4",
+    "tailwindcss": "^4",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.4",
+    "@eslint/eslintrc": "^3"
+  }
+}
